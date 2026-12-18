@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>나와 닮은 과일은? 🍓 성향 테스트</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #FFF9F0;
+        --point: #FFB7A5;
+        --point-hover: #FFA28C;
+        --yellow: #FFF0B5;
+        --green: #D9EAC5;
+        --pink: #F9DCE3;
+        --text: #51463F;
+        --text-muted: #84746B;
+        --card-bg: #FFFFFF;
+        --border-soft: #F3E6D8;
+        --shadow-card: 0 18px 45px rgba(81, 70, 63, 0.08);
+        --shadow-btn: 0 8px 18px rgba(255, 183, 165, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        word-break: keep-all;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: none;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible {
+        outline: 3px solid var(--point);
+        outline-offset: 2px;
+      }
+
+      .app-shell {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px 40px;
+        overflow-x: hidden;
+      }
+
+      .bg-deco {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.65;
+      }
+
+      .bg-deco-1 {
+        width: 280px;
+        height: 280px;
+        background: var(--yellow);
+        top: -80px;
+        left: -80px;
+      }
+
+      .bg-deco-2 {
+        width: 240px;
+        height: 240px;
+        background: var(--pink);
+        bottom: -60px;
+        right: -60px;
+      }
+
+      .bg-deco-3 {
+        width: 160px;
+        height: 160px;
+        background: var(--green);
+        top: 18%;
+        right: -40px;
+      }
+
+      .main-container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border-radius: 32px;
+        padding: 36px 28px;
+        box-shadow: var(--shadow-card);
+        border: 2px solid var(--border-soft);
+      }
+
+      @keyframes fadeInSlide {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .fade-in {
+        animation: fadeInSlide 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      @keyframes floatFruit {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      /* Start Screen */
+      .start-card {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--pink);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        margin-bottom: 16px;
+      }
+
+      .main-copy {
+        margin: 0 0 6px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .title-main {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 900;
+        line-height: 1.25;
+        color: var(--text);
+      }
+
+      .sub-copy {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #E47E6B;
+      }
+
+      .hero-illustration {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4px;
+        margin: 22px 0 18px;
+        padding: 16px 18px 8px;
+        background: radial-gradient(circle at center, #FFF5DC 0%, #FFF9F0 72%, transparent 100%);
+        border-radius: 28px;
+        width: 100%;
+      }
+
+      .hero-fruit-center {
+        animation: floatFruit 3.2s ease-in-out infinite;
+        z-index: 2;
+      }
+
+      .hero-fruit-left {
+        transform: rotate(-7deg);
+        animation: floatFruit 3.6s ease-in-out 0.3s infinite;
+      }
+
+      .hero-fruit-right {
+        transform: rotate(7deg);
+        animation: floatFruit 3.4s ease-in-out 0.6s infinite;
+      }
+
+      .description-text {
+        margin: 0 0 22px;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--text);
+      }
+
+      .meta-chips {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .meta-chip {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1.5px solid var(--border-soft);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .start-actions {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 20px;
+        border-radius: 20px;
+        font-size: 16px;
+        font-weight: 800;
+        transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .btn-lg {
+        width: 100%;
+        padding: 17px 24px;
+        font-size: 18px;
+        border-radius: 22px;
+      }
+
+      .btn-primary {
+        background: var(--point);
+        color: #3F332C;
+        box-shadow: var(--shadow-btn);
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--point-hover);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: var(--bg);
+        color: var(--text);
+        border: 2px solid var(--border-soft);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--yellow);
+      }
+
+      .btn-accent {
+        background: var(--green);
+        color: var(--text);
+      }
+
+      .btn-accent:hover:not(:disabled) {
+        background: #CAE0B1;
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 14px;
+      }
+
+      .btn-ghost:hover {
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      /* Question Screen */
+      .question-header {
+        margin-bottom: 24px;
+      }
+
+      .progress-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .progress-label {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: #D87A67;
+      }
+
+      .progress-percent {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text-muted);
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        background: var(--bg);
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1.5px solid var(--border-soft);
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--yellow), var(--point));
+        border-radius: 999px;
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .question-body {
+        margin-bottom: 22px;
+      }
+
+      .question-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 12px;
+        background: var(--yellow);
+        font-size: 13px;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .question-title {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.45;
+        color: var(--text);
+      }
+
+      .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .option-btn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        padding: 16px 18px;
+        border-radius: 20px;
+        background: var(--bg);
+        border: 2px solid var(--border-soft);
+        text-align: left;
+        color: var(--text);
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.45;
+        transition: all 0.18s ease;
+      }
+
+      .option-btn:hover {
+        border-color: var(--point);
+        background: #FFFDF9;
+        transform: translateY(-1px);
+      }
+
+      .option-btn.is-selected {
+        background: #FFF0EB;
+        border-color: var(--point);
+        box-shadow: 0 6px 16px rgba(255, 183, 165, 0.28);
+        font-weight: 800;
+      }
+
+      .option-label {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #FFFFFF;
+        border: 2px solid var(--border-soft);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--text-muted);
+      }
+
+      .option-btn.is-selected .option-label {
+        background: var(--point);
+        border-color: var(--point);
+        color: #3F332C;
+      }
+
+      .option-text {
+        flex: 1;
+      }
+
+      .option-check {
+        flex-shrink: 0;
+        font-size: 16px;
+        font-weight: 900;
+        color: #D87A67;
+      }
+
+      .question-nav {
+        display: flex;
+        gap: 10px;
+      }
+
+      .question-nav .btn {
+        flex: 1;
+      }
+
+      /* Result Screen */
+      .result-card {
+        text-align: center;
+      }
+
+      .preview-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        margin-bottom: 18px;
+        border-radius: 16px;
+        background: var(--yellow);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .preview-back-btn {
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: #FFFFFF;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 800;
+        border: 1.5px solid var(--border-soft);
+      }
+
+      .result-subtitle {
+        margin: 0 0 10px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .mbti-badge {
+        display: inline-block;
+        padding: 7px 20px;
+        border-radius: 999px;
+        border: 2px solid;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        margin-bottom: 18px;
+      }
+
+      .result-illustration-wrap {
+        width: 240px;
+        height: 220px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: floatFruit 3.5s ease-in-out infinite;
+      }
+
+      .result-fruit-name {
+        margin: 0 0 8px;
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--text);
+      }
+
+      .result-tagline {
+        margin: 0 0 22px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .result-section {
+        text-align: left;
+        border-radius: 22px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+
+      .result-description-box {
+        background: var(--bg);
+        border: 1.5px solid var(--border-soft);
+      }
+
+      .result-description {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: var(--text);
+      }
+
+      .strengths-box {
+        background: #F3F9EC;
+        border: 1.5px solid var(--green);
+      }
+
+      .cautions-box {
+        background: #FFF9E6;
+        border: 1.5px solid var(--yellow);
+      }
+
+      .section-heading {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .trait-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .trait-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--text);
+      }
+
+      .trait-bullet {
+        flex-shrink: 0;
+        line-height: 1.4;
+      }
+
+      .matches-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 1fr;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .match-box {
+        margin-bottom: 0;
+        padding: 16px;
+      }
+
+      .best-match-box {
+        background: #FFF1F4;
+        border: 1.5px solid var(--pink);
+      }
+
+      .contrast-match-box {
+        background: #F5F2FF;
+        border: 1.5px solid #E3DCFA;
+      }
+
+      .match-cards {
+        display: flex;
+        gap: 8px;
+      }
+
+      .match-mini-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 8px;
+        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1.5px solid var(--border-soft);
+        color: var(--text);
+        transition: transform 0.16s ease, border-color 0.16s ease;
+      }
+
+      .match-mini-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--point);
+      }
+
+      .match-mini-single {
+        width: 100%;
+      }
+
+      .match-mini-emoji {
+        font-size: 26px;
+      }
+
+      .match-mini-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .match-mini-info strong {
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .match-mini-info span {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .hashtags-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin: 18px 0 24px;
+      }
+
+      .hashtag-pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1.5px solid var(--border-soft);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .result-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .result-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 100;
+        padding: 13px 22px;
+        border-radius: 999px;
+        background: var(--text);
+        color: #FFF9F0;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 10px 26px rgba(81, 70, 63, 0.25);
+        animation: fadeInSlide 0.25s ease both;
+      }
+
+      @media (max-width: 520px) {
+        .app-shell {
+          padding: 16px 12px 32px;
+        }
+
+        .card {
+          padding: 28px 18px;
+          border-radius: 26px;
+        }
+
+        .title-main {
+          font-size: 28px;
+        }
+
+        .question-title {
+          font-size: 19px;
+        }
+
+        .option-btn {
+          padding: 14px 14px;
+          font-size: 14.5px;
+        }
+
+        .matches-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .result-actions-row {
+          grid-template-columns: 1fr;
+        }
+
+        .result-fruit-name {
+          font-size: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- React 18 & Babel Standalone -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- 1. 질문 데이터, 결과 데이터, 점수 계산 및 유틸리티 -->
+    <script id="fruit-core-logic">
+      (function (root) {
+        const QUESTIONS = [
+          {
+            id: 1,
+            axis: 'EI',
+            question: '갑자기 주말에 하루가 통째로 비었다! 나는?',
+            options: [
+              { label: 'A', text: '친구들에게 연락해서 약속을 잡는다.', trait: 'E' },
+              { label: 'B', text: '혼자 가보고 싶었던 곳을 찾아간다.', trait: 'I' },
+              { label: 'C', text: '집에서 가족이나 친구와 시간을 보낸다.', trait: 'E' },
+              { label: 'D', text: '아무도 만나지 않고 나만의 시간을 즐긴다.', trait: 'I' },
+            ],
+          },
+          {
+            id: 2,
+            axis: 'EI',
+            question: '처음 만나는 사람들과 모임에 갔다면?',
+            options: [
+              { label: 'A', text: '먼저 말을 걸고 분위기를 이끈다.', trait: 'E' },
+              { label: 'B', text: '누군가 말을 걸어주면 편하게 대화한다.', trait: 'I' },
+              { label: 'C', text: '여러 사람과 두루두루 친해지고 싶다.', trait: 'E' },
+              { label: 'D', text: '마음에 맞는 한두 명과 깊게 이야기한다.', trait: 'I' },
+            ],
+          },
+          {
+            id: 3,
+            axis: 'EI',
+            question: '스트레스가 쌓였을 때 나는?',
+            options: [
+              { label: 'A', text: '친구를 만나 수다를 떨며 푼다.', trait: 'E' },
+              { label: 'B', text: '혼자 산책하거나 쉬면서 푼다.', trait: 'I' },
+              { label: 'C', text: '누군가에게 전화해서 이야기를 나눈다.', trait: 'E' },
+              { label: 'D', text: '음악을 듣거나 혼자만의 취미에 집중한다.', trait: 'I' },
+            ],
+          },
+          {
+            id: 4,
+            axis: 'SN',
+            question: '새로운 카페에 방문했다! 가장 먼저 보는 것은?',
+            options: [
+              { label: 'A', text: '인테리어와 실제 분위기, 좌석의 편안함', trait: 'S' },
+              { label: 'B', text: '이곳만의 독특한 콘셉트와 감성', trait: 'N' },
+              { label: 'C', text: '메뉴 구성과 가격, 음료 맛', trait: 'S' },
+              { label: 'D', text: '이곳에서 어떤 특별한 경험을 할 수 있을지', trait: 'N' },
+            ],
+          },
+          {
+            id: 5,
+            axis: 'SN',
+            question: '여행을 떠나기 전 나는?',
+            options: [
+              { label: 'A', text: '유명 관광지와 맛집 정보를 꼼꼼히 찾아본다.', trait: 'S' },
+              { label: 'B', text: '여행지에서 벌어질 재미있는 일들을 상상한다.', trait: 'N' },
+              { label: 'C', text: '실제 후기와 교통편을 비교해 본다.', trait: 'S' },
+              { label: 'D', text: '일단 떠나서 새로운 경험을 해보고 싶다.', trait: 'N' },
+            ],
+          },
+          {
+            id: 6,
+            axis: 'SN',
+            question: '친구가 새로운 일을 시작한다고 한다면?',
+            options: [
+              { label: 'A', text: '현실적으로 가능한지부터 생각한다.', trait: 'S' },
+              { label: 'B', text: '앞으로 어떤 멋진 일이 생길지 상상한다.', trait: 'N' },
+              { label: 'C', text: '구체적인 준비 과정과 방법을 물어본다.', trait: 'S' },
+              { label: 'D', text: '그 일이 가져올 새로운 가능성에 설렌다.', trait: 'N' },
+            ],
+          },
+          {
+            id: 7,
+            axis: 'TF',
+            question: '친구가 고민을 털어놓는다면?',
+            options: [
+              { label: 'A', text: '문제를 해결할 수 있는 방법부터 찾아준다.', trait: 'T' },
+              { label: 'B', text: '속상했겠다며 마음부터 공감해 준다.', trait: 'F' },
+              { label: 'C', text: '상황을 객관적으로 분석하고 조언한다.', trait: 'T' },
+              { label: 'D', text: '친구의 입장에서 함께 고민하고 위로한다.', trait: 'F' },
+            ],
+          },
+          {
+            id: 8,
+            axis: 'TF',
+            question: '친구와 의견이 달라졌을 때 나는?',
+            options: [
+              { label: 'A', text: '누가 더 합리적인지 논리적으로 이야기한다.', trait: 'T' },
+              { label: 'B', text: '서로 기분이 상하지 않도록 배려한다.', trait: 'F' },
+              { label: 'C', text: '사실과 근거를 중심으로 결론을 내린다.', trait: 'T' },
+              { label: 'D', text: '서로의 입장을 이해하는 것이 더 중요하다.', trait: 'F' },
+            ],
+          },
+          {
+            id: 9,
+            axis: 'JP',
+            question: '여행 당일, 나의 스타일은?',
+            options: [
+              { label: 'A', text: '시간대별로 계획을 세워 움직인다.', trait: 'J' },
+              { label: 'B', text: '가고 싶은 곳만 정하고 자유롭게 움직인다.', trait: 'P' },
+              { label: 'C', text: '예약과 준비물을 미리 체크해 둔다.', trait: 'J' },
+              { label: 'D', text: '그날 기분에 따라 일정을 바꾼다.', trait: 'P' },
+            ],
+          },
+          {
+            id: 10,
+            axis: 'JP',
+            question: '갑자기 친구가 오늘 만나자고 한다면?',
+            options: [
+              { label: 'A', text: '기존 일정을 확인하고 시간을 조정한다.', trait: 'J' },
+              { label: 'B', text: '특별한 일이 없다면 바로 나간다.', trait: 'P' },
+              { label: 'C', text: '약속을 잡을 때 시간과 장소부터 정한다.', trait: 'J' },
+              { label: 'D', text: '일단 만나서 무엇을 할지 정한다.', trait: 'P' },
+            ],
+          },
+        ];
+
+        const RESULTS = {
+          ISTJ: {
+            mbti: 'ISTJ',
+            fruit: '사과',
+            emoji: '🍎',
+            tagline: '꼼꼼하고 믿음직한 현실주의자',
+            description:
+              '아삭하고 단단한 사과처럼 기본기가 탄탄하고 신뢰감을 주는 사람이에요. 한 번 맡은 일은 끝까지 책임지며, 약속 시간이나 규칙을 누구보다 정확하게 지켜요. 겉으로는 차분해 보여도 속에는 알찬 실속과 따뜻한 진심이 꽉 차 있답니다.',
+            strengths: [
+              '계획을 세우면 흔들리지 않고 끝까지 해내는 실행력',
+              '사실과 경험을 바탕으로 한 정확한 판단력',
+              '주변 사람들이 언제든 의지할 수 있는 묵직한 신뢰감',
+            ],
+            cautions: [
+              '갑작스러운 일정 변경이나 즉흥적인 상황에 스트레스를 받을 수 있어요',
+              '혼자 책임을 다 짊어지려다 쉽게 지칠 수 있어요',
+              '가끔은 완벽함보다 과정의 즐거움을 누려보는 것도 좋아요',
+            ],
+            bestMatches: ['ESFP', 'ESTJ'],
+            contrastMatch: 'ENFP',
+            hashtags: ['#걸어다니는플래너', '#약속칼사수', '#알찬사과', '#믿음직한현실주의자'],
+            accentColor: '#E86A6A',
+            bgColor: '#FFE8E6',
+          },
+          ISFJ: {
+            mbti: 'ISFJ',
+            fruit: '복숭아',
+            emoji: '🍑',
+            tagline: '따뜻하고 세심한 배려왕',
+            description:
+              '말랑하고 포근한 복숭아처럼 주변 사람들의 기분을 누구보다 먼저 살피는 다정한 사람이에요. 상대방이 말하지 않아도 작은 변화를 금세 눈치채고 조용히 챙겨주죠. 묵묵히 곁을 지키며 편안한 온기를 나누는 매력의 소유자예요.',
+            strengths: [
+              '상대의 작은 말과 취향도 기억해 주는 섬세한 다정함',
+              '갈등 상황에서도 부드럽게 중재하는 온화한 태도',
+              '맡은 역할에 성실하고 꾸준히 임하는 책임감',
+            ],
+            cautions: [
+              '거절하는 게 어려워서 내 마음을 뒤로 미루기 쉬워요',
+              '주변의 부정적인 감정을 내 탓으로 돌리며 고민할 수 있어요',
+              '나 자신을 챙기는 시간도 꼭 우선순위에 두어 보세요',
+            ],
+            bestMatches: ['ESFP', 'ESTP'],
+            contrastMatch: 'ENTP',
+            hashtags: ['#인간복숭아', '#섬세한배려왕', '#다정함만렙', '#조용한수호천사'],
+            accentColor: '#F2949C',
+            bgColor: '#FFEBF0',
+          },
+          INFJ: {
+            mbti: 'INFJ',
+            fruit: '블루베리',
+            emoji: '🫐',
+            tagline: '깊은 생각을 가진 감성 탐험가',
+            description:
+              '작지만 깊은 풍미를 지닌 블루베리처럼 내면의 세계가 풍부하고 통찰력이 뛰어난 사람이에요. 겉으로는 조용하고 차분하지만, 머릿속에서는 사람과 세상에 대한 깊은 질문과 따뜻한 이상이 끊임없이 피어나죠. 진정성 있는 깊은 대화를 나눌 때 가장 반짝여요.',
+            strengths: [
+              '사람의 본심과 상황의 맥락을 꿰뚫어 보는 직관력',
+              '자신만의 가치관과 신념을 조용히 지켜나가는 단단함',
+              '타인의 아픔에 깊이 공감하고 진심으로 위로하는 힘',
+            ],
+            cautions: [
+              '혼자만의 생각이 너무 깊어져 걱정을 사서 할 때가 있어요',
+              '이상과 현실의 간극 때문에 쉽게 피로감을 느낄 수 있어요',
+              '마음의 문을 닫기 전에 믿을 수 있는 사람과 생각을 나눠보세요',
+            ],
+            bestMatches: ['ENFP', 'ENTP'],
+            contrastMatch: 'ESTP',
+            hashtags: ['#감성통찰러', '#깊은내면세계', '#신비로운블루베리', '#진정성갑'],
+            accentColor: '#7682C4',
+            bgColor: '#ECEEFF',
+          },
+          INTJ: {
+            mbti: 'INTJ',
+            fruit: '자몽',
+            emoji: '🍊',
+            tagline: '독립적이고 전략적인 계획가',
+            description:
+              '쌉싸름하면서도 상큼한 매력이 확실한 자몽처럼 호불호가 분명하고 독립적인 전략가예요. 감정보다 효율과 본질을 중요하게 여기며, 큰 그림을 그린 뒤 치밀하게 목표를 향해 나아가죠. 혼자만의 몰입 시간 속에서 가장 놀라운 결과물을 만들어내요.',
+            strengths: [
+              '복잡한 문제도 핵심만 뽑아내어 해결하는 전략적 사고',
+              '남의 시선에 흔들리지 않고 내 길을 가는 독립심',
+              '목표를 세우면 체계적으로 완성해 내는 높은 집중력',
+            ],
+            cautions: [
+              '자기 기준이 높아서 주변 사람에게도 엄격해 보일 수 있어요',
+              '감정적인 공감보다 해결책을 먼저 꺼내 오해를 살 수 있어요',
+              '가끔은 계획표 밖의 우연한 즐거움도 허용해 보세요',
+            ],
+            bestMatches: ['ENFP', 'ENTP'],
+            contrastMatch: 'ESFP',
+            hashtags: ['#전략적마인드', '#쿨한독립러', '#큰그림설계자', '#자몽매력'],
+            accentColor: '#F07D65',
+            bgColor: '#FFEAE3',
+          },
+          ISTP: {
+            mbti: 'ISTP',
+            fruit: '키위',
+            emoji: '🥝',
+            tagline: '쿨하고 실용적인 자유인',
+            description:
+              '겉은 투박해 보여도 속은 상큼하고 알찬 키위처럼 쿨하고 담백한 매력을 가졌어요. 불필요한 감정 소모나 형식적인 절차를 싫어하고, 손으로 직접 부딪히며 문제를 해결하는 데 능숙하죠. 위기 상황에서도 당황하지 않는 침착한 해결사예요.',
+            strengths: [
+              '어떤 돌발 상황에서도 빠르게 대처하는 침착한 적응력',
+              '핵심을 찌르는 실용적이고 객관적인 문제 해결 능력',
+              '타인을 간섭하지 않고 나만의 자유를 즐기는 쿨함',
+            ],
+            cautions: [
+              '귀찮음이 발동하면 시작 자체를 미루는 경향이 있어요',
+              '감정 표현이 적어 주변에서 속마음을 궁금해할 수 있어요',
+              '가까운 사람에게는 작은 고마움이나 감정을 말로 전해보세요',
+            ],
+            bestMatches: ['ESTJ', 'ESFJ'],
+            contrastMatch: 'ENFJ',
+            hashtags: ['#만능해결사', '#쿨내진동키위', '#효율중시', '#자유로운영혼'],
+            accentColor: '#7CB342',
+            bgColor: '#ECF6DF',
+          },
+          ISFP: {
+            mbti: 'ISFP',
+            fruit: '딸기',
+            emoji: '🍓',
+            tagline: '감각적이고 다정한 예술가',
+            description:
+              '보기만 해도 기분이 좋아지는 달콤한 딸기처럼 섬세한 감성과 따뜻한 마음을 가진 사람이에요. 예쁜 풍경, 좋은 음악, 맛있는 디저트 같은 일상의 작은 행복을 누구보다 잘 발견하고 즐기죠. 억지로 나서기보다 자연스러운 흐름 속에서 빛나는 타입이에요.',
+            strengths: [
+              '색감과 분위기, 디테일을 캐치하는 뛰어난 미적 감각',
+              '상대의 개성을 있는 그대로 존중해 주는 유연한 포용력',
+              '현재의 순간을 온전히 느끼고 즐길 줄 아는 여유',
+            ],
+            cautions: [
+              '결정을 내릴 때 고민이 길어져 타이밍을 놓칠 수 있어요',
+              '갈등 상황을 피하려다 내 속마음을 꾹 참게 될 수 있어요',
+              '하기 싫은 일도 작은 루틴을 만들면 훨씬 수월해져요',
+            ],
+            bestMatches: ['ENFJ', 'ESFJ'],
+            contrastMatch: 'ENTJ',
+            hashtags: ['#감성딸기', '#소확행장인', '#온화한예술가', '#다정한분위기'],
+            accentColor: '#EF6C82',
+            bgColor: '#FFE6EC',
+          },
+          INFP: {
+            mbti: 'INFP',
+            fruit: '포도',
+            emoji: '🍇',
+            tagline: '상상력이 풍부한 낭만주의자',
+            description:
+              '동글동글 알알이 달콤한 이야기가 담긴 포도처럼 낭만적이고 감수성이 풍부한 사람이에요. 평범한 일상 속에서도 나만의 의미와 스토리를 찾아내며, 마음이 움직이는 일에는 놀라운 열정을 쏟아부어요. 부드러운 겉모습 뒤에 단단한 신념을 품고 있답니다.',
+            strengths: [
+              '남들이 보지 못하는 감동과 이야기를 발견하는 풍부한 상상력',
+              '진심이 담긴 말과 행동으로 상대의 마음을 울리는 진정성',
+              '다양한 가치관과 개성을 편견 없이 받아들이는 열린 마음',
+            ],
+            cautions: [
+              '작은 말 한마디에도 혼자 깊게 상처받을 때가 있어요',
+              '머릿속 상상에 비해 실제 행동으로 옮기기까지 시간이 걸려요',
+              '스스로를 너무 자책하지 말고 작은 성취부터 칭찬해 주세요',
+            ],
+            bestMatches: ['ENFJ', 'ENTJ'],
+            contrastMatch: 'ESTJ',
+            hashtags: ['#낭만포도', '#감성충만', '#내면의우주', '#진심요정'],
+            accentColor: '#9C75C8',
+            bgColor: '#F3EBFF',
+          },
+          INTP: {
+            mbti: 'INTP',
+            fruit: '레몬',
+            emoji: '🍋',
+            tagline: '호기심 많고 독특한 아이디어 뱅크',
+            description:
+              '톡 쏘는 상큼함으로 정신이 번쩍 들게 만드는 레몬처럼 기발하고 논리적인 탐구자예요. “왜 그럴까?”라는 질문을 달고 살며, 관심 있는 주제가 생기면 밤을 새워서라도 파고들죠. 남들과 다른 독창적인 시선으로 세상을 바라보는 매력적인 브레인이에요.',
+            strengths: [
+              '고정관념을 깨고 새로운 해답을 찾아내는 창의적 분석력',
+              '복잡한 개념도 논리적으로 구조화해 이해하는 지적 호기심',
+              '감정에 휩쓸리지 않고 객관적으로 판단하는 냉철함',
+            ],
+            cautions: [
+              '아이디어는 넘치지만 마무리가 흐지부지될 때가 있어요',
+              '관심 없는 대화나 일상적인 루틴에는 쉽게 지루해해요',
+              '생각만 하던 아이디어를 작은 실행으로 옮겨보면 놀라운 일이 생겨요',
+            ],
+            bestMatches: ['ENTJ', 'ESTJ'],
+            contrastMatch: 'ESFJ',
+            hashtags: ['#호기심천국', '#톡쏘는레몬', '#아이디어뱅크', '#논리탐구자'],
+            accentColor: '#E6B800',
+            bgColor: '#FFF8D6',
+          },
+          ESTP: {
+            mbti: 'ESTP',
+            fruit: '파인애플',
+            emoji: '🍍',
+            tagline: '도전적이고 에너지 넘치는 행동파',
+            description:
+              '시원하고 강렬한 존재감을 뽐내는 파인애플처럼 어디서든 활기가 넘치는 액션 히어로예요. 고민할 시간에 일단 부딪혀 보며, 스릴 넘치는 경험과 새로운 도전을 즐길 줄 알죠. 솔직하고 유쾌한 에너지로 주변 분위기까지 단숨에 끌어올려요.',
+            strengths: [
+              '망설임 없이 기회와 흐름을 포착하는 과감한 추진력',
+              '현실 감각이 뛰어나 문제 상황에서 즉각 대안을 찾는 센스',
+              '어색한 자리도 금방 웃음바다로 만드는 유쾌한 입담',
+            ],
+            cautions: [
+              '앞뒤 재지 않고 바로 행동하다가 예상치 못한 실수를 할 수 있어요',
+              '장기적인 계획이나 반복적인 작업을 지루해할 수 있어요',
+              '잠깐 멈춰서 한 번만 더 점검하는 습관이 큰 무기가 돼요',
+            ],
+            bestMatches: ['ISFJ', 'ISTJ'],
+            contrastMatch: 'INFJ',
+            hashtags: ['#직진파인애플', '#인간에너자이저', '#일단고', '#스릴만점액션'],
+            accentColor: '#E5A93B',
+            bgColor: '#FFF3D4',
+          },
+          ESFP: {
+            mbti: 'ESFP',
+            fruit: '체리',
+            emoji: '🍒',
+            tagline: '밝고 사랑스러운 분위기 메이커',
+            description:
+              '톡톡 튀는 상큼함과 귀여움이 가득한 체리처럼 주변에 웃음을 전파하는 해피 바이러스예요. 지금 이 순간을 가장 재미있게 보내는 법을 알고 있으며, 사람들과 어울릴 때 에너지가 200% 충전되죠. 솔직하고 애교 넘치는 매력으로 사랑받아요.',
+            strengths: [
+              '어디서든 밝은 기운을 불어넣는 타고난 분위기 메이커 능력',
+              '타인의 기분을 빠르게 읽고 즐거움을 나누는 친화력',
+              '유행과 트렌드에 민감한 감각적인 라이프스타일',
+            ],
+            cautions: [
+              '흥이 오르면 계획이나 예산을 훌쩍 넘길 때가 있어요',
+              '진지하고 무거운 고민을 마주하는 걸 피하고 싶어질 수 있어요',
+              '혼자만의 차분한 정리 시간을 조금씩 가져보면 균형이 잡혀요',
+            ],
+            bestMatches: ['ISTJ', 'ISFJ'],
+            contrastMatch: 'INTJ',
+            hashtags: ['#체리블라썸에너지', '#분위기메이커', '#인간비타민', '#오늘이제일신나'],
+            accentColor: '#E65C6E',
+            bgColor: '#FFE5EA',
+          },
+          ENFP: {
+            mbti: 'ENFP',
+            fruit: '망고',
+            emoji: '🥭',
+            tagline: '자유롭고 긍정적인 아이디어 뱅크',
+            description:
+              '달콤하고 화사한 열대과일 망고처럼 넘치는 열정과 긍정 에너지로 주변을 환하게 밝히는 사람이에요. 호기심이 많고 사람에 대한 애정이 깊어서, 누구와도 금방 마음을 열고 즐거운 상상을 나누죠. 자유로운 영혼이지만 진심 앞에서는 누구보다 따뜻해요.',
+            strengths: [
+              '어떤 상황에서도 긍정적인 가능성을 찾아내는 무한한 낙천성',
+              '사람들의 마음을 금방 무장 해제시키는 다정한 친화력',
+              '생각의 꼬리를 물고 번뜩이는 창의적인 아이디어',
+            ],
+            cautions: [
+              '새로운 일에 금방 설레지만 끝까지 유지하는 게 어려울 수 있어요',
+              '감정 기복이 커서 혼자 있을 때 급격히 에너지가 떨어질 수 있어요',
+              '하고 싶은 일 중 딱 한두 가지만 골라 완주하는 연습을 해보세요',
+            ],
+            bestMatches: ['INFJ', 'INTJ'],
+            contrastMatch: 'ISTJ',
+            hashtags: ['#스윗망고', '#긍정에너지', '#호기심요정', '#자유로운아이디어'],
+            accentColor: '#F59E0B',
+            bgColor: '#FFF2D6',
+          },
+          ENTP: {
+            mbti: 'ENTP',
+            fruit: '패션후르츠',
+            emoji: '🥭',
+            tagline: '재치 있고 톡톡 튀는 발명가',
+            description:
+              '한 입 베어 물면 새콤달콤한 씨앗이 톡톡 터지는 패션후르츠처럼 지적인 재치와 유쾌함이 넘치는 사람이에요. 당연하게 여겨지는 규칙에도 “다르게 해보면 어떨까?”를 고민하며, 재치 있는 토론과 브레인스토밍에서 눈을 반짝이죠. 지루할 틈이 없는 매력적인 아이디어 메이커예요.',
+            strengths: [
+              '남다른 관점으로 새로운 해결책을 제시하는 발상 전환 능력',
+              '위트 있는 유머와 논리적인 말솜씨로 대화를 이끄는 힘',
+              '변화를 두려워하지 않고 새로운 도전을 즐기는 대담함',
+            ],
+            cautions: [
+              '장난스러운 반론이 상대방에게는 공격적으로 들릴 수 있어요',
+              '흥미가 식으면 디테일한 마무리를 귀찮아할 수 있어요',
+              '상대의 감정도 함께 살피며 아이디어를 나누면 완벽해져요',
+            ],
+            bestMatches: ['INFJ', 'INTJ'],
+            contrastMatch: 'ISFJ',
+            hashtags: ['#톡톡패션후르츠', '#재치만점발명가', '#토론러버', '#틀을깨는시선'],
+            accentColor: '#B85D8E',
+            bgColor: '#FBEAF3',
+          },
+          ESTJ: {
+            mbti: 'ESTJ',
+            fruit: '바나나',
+            emoji: '🍌',
+            tagline: '추진력 강한 현실적인 리더',
+            description:
+              '든든하게 에너지를 채워주는 바나나처럼 목표가 정해지면 누구보다 빠르고 정확하게 판을 이끄는 리더예요. 모호한 것을 싫어하고 기준과 절차를 명확하게 정리하며, 팀 전체가 효율적으로 움직일 수 있도록 든든한 기둥 역할을 해내죠. 책임감과 성실함의 아이콘이에요.',
+            strengths: [
+              '복잡한 일도 척척 정리하고 결과를 만들어내는 강력한 추진력',
+              '약속과 원칙을 철저히 지키는 정직하고 공정한 태도',
+              '어려운 상황에서도 중심을 잡고 팀을 이끄는 리더십',
+            ],
+            cautions: [
+              '내 방식이 가장 효율적이라고 생각해 융통성이 부족해 보일 수 있어요',
+              '성과에 집중하다 보면 주변 사람의 감정 속도를 놓칠 수 있어요',
+              '가끔은 결과보다 상대의 노력을 먼저 따뜻하게 칭찬해 주세요',
+            ],
+            bestMatches: ['ISTP', 'INTP'],
+            contrastMatch: 'INFP',
+            hashtags: ['#든든한바나나', '#추진력끝판왕', '#현실적리더', '#일잘러'],
+            accentColor: '#E5B82E',
+            bgColor: '#FFF7D9',
+          },
+          ESFJ: {
+            mbti: 'ESFJ',
+            fruit: '귤',
+            emoji: '🍊',
+            tagline: '사교적이고 정 많은 인싸',
+            description:
+              '겨울철 온 가족이 둘러앉아 나눠 먹는 따뜻한 귤처럼 정이 많고 사람들과 함께할 때 가장 빛나는 인싸예요. 모임에서 소외되는 사람이 없도록 세심하게 챙기고, 맛있는 것을 보면 꼭 주변 사람들과 나누고 싶어 하죠. 다정한 말 한마디로 모두의 마음을 녹이는 능력자예요.',
+            strengths: [
+              '처음 본 사람과도 금방 어울리는 따뜻하고 쾌활한 사교성',
+              '주변 사람들의 기념일과 취향을 살뜰히 챙기는 다정함',
+              '모임의 분위기와 조화를 최우선으로 지키는 협력 정신',
+            ],
+            cautions: [
+              '모든 사람에게 좋은 사람이 되려다 혼자 지칠 수 있어요',
+              '주변의 평가나 반응에 지나치게 신경을 쓸 때가 있어요',
+              '내 마음의 소리에도 귀 기울이며 솔직하게 표현해 보세요',
+            ],
+            bestMatches: ['ISFP', 'ISTP'],
+            contrastMatch: 'INTP',
+            hashtags: ['#인간귤', '#정많은인싸', '#다정다감', '#우리모임지킴이'],
+            accentColor: '#F38B3C',
+            bgColor: '#FFF0DF',
+          },
+          ENFJ: {
+            mbti: 'ENFJ',
+            fruit: '수박',
+            emoji: '🍉',
+            tagline: '사람을 챙기는 따뜻한 리더',
+            description:
+              '여럿이 함께 나눠 먹을수록 더 달콤하고 시원한 수박처럼 사람을 아끼고 이끄는 힘이 큰 따뜻한 리더예요. 상대방의 숨은 잠재력을 누구보다 먼저 알아보고 진심으로 응원해 주죠. 진정성 있는 소통으로 사람들을 하나로 모으는 든든한 햇살 같은 존재예요.',
+            strengths: [
+              '사람들의 장점을 발견하고 성장을 이끌어내는 따뜻한 리더십',
+              '타인의 감정에 깊이 공감하며 진심 어린 조언을 건네는 소통력',
+              '공동의 목표를 위해 열정적으로 앞장서는 선한 영향력',
+            ],
+            cautions: [
+              '타인의 문제를 내 일처럼 떠안고 과도하게 책임감을 느낄 수 있어요',
+              '모두가 행복해야 한다는 생각에 스스로를 몰아붙일 수 있어요',
+              '남을 챙기는 만큼 나 자신에게도 아낌없는 응원을 보내주세요',
+            ],
+            bestMatches: ['INFP', 'ISFP'],
+            contrastMatch: 'ISTP',
+            hashtags: ['#달콤한수박', '#따뜻한리더', '#선한영향력', '#진심응원단장'],
+            accentColor: '#E55E6B',
+            bgColor: '#FFE8EC',
+          },
+          ENTJ: {
+            mbti: 'ENTJ',
+            fruit: '코코넛',
+            emoji: '🥥',
+            tagline: '목표 지향적인 카리스마 리더',
+            description:
+              '단단한 껍질 속에 맑고 깊은 에너지를 품은 코코넛처럼 명확한 비전과 압도적인 실행력을 갖춘 카리스마 리더예요. 높은 목표 앞에서도 주저하지 않고 전략을 세워 돌파해 내며, 불가능해 보이는 일도 현실로 만들어내는 힘이 있죠. 자기 자신에게도 끊임없이 성장과 도전을 요구하는 타입이에요.',
+            strengths: [
+              '장기적인 비전을 설계하고 과감하게 실행하는 강력한 리더십',
+              '어려운 문제도 구조적으로 분석해 돌파구를 찾는 결단력',
+              '스스로와 팀의 성장을 이끌어내는 높은 성취 동기',
+            ],
+            cautions: [
+              '목표에 몰입할수록 주변 사람의 속도와 감정을 놓칠 수 있어요',
+              '효율적이지 않은 상황이나 우유부단한 태도에 답답함을 느끼기 쉬워요',
+              '가끔은 결과에서 한 발짝 물러나 숨을 고르는 여유도 필요해요',
+            ],
+            bestMatches: ['INFP', 'INTP'],
+            contrastMatch: 'ISFP',
+            hashtags: ['#카리스마코코넛', '#비전설계자', '#압도적실행력', '#성장중독자'],
+            accentColor: '#8D6E63',
+            bgColor: '#F3ECE8',
+          },
+        };
+
+        function calculateScores(questions, answers) {
+          const scores = { E: 0, I: 0, S: 0, N: 0, T: 0, F: 0, J: 0, P: 0 };
+          questions.forEach((q) => {
+            const selectedIdx = answers[q.id];
+            if (typeof selectedIdx === 'number' && q.options[selectedIdx]) {
+              const trait = q.options[selectedIdx].trait;
+              if (Object.prototype.hasOwnProperty.call(scores, trait)) {
+                scores[trait] += 1;
+              }
+            }
+          });
+          return scores;
+        }
+
+        function determineMbtiType(scores) {
+          const ei = scores.E >= scores.I ? 'E' : 'I';
+          const sn = scores.S >= scores.N ? 'S' : 'N';
+          const tf = scores.F >= scores.T ? 'F' : 'T';
+          const jp = scores.P >= scores.J ? 'P' : 'J';
+          return `${ei}${sn}${tf}${jp}`;
+        }
+
+        function getResultByAnswers(questions, answers, resultsMap) {
+          const scores = calculateScores(questions, answers);
+          const mbti = determineMbtiType(scores);
+          return { scores, mbti, result: resultsMap[mbti] };
+        }
+
+        root.FruitTest = root.FruitTest || {};
+        root.FruitTest.QUESTIONS = QUESTIONS;
+        root.FruitTest.RESULTS = RESULTS;
+        root.FruitTest.calculateScores = calculateScores;
+        root.FruitTest.determineMbtiType = determineMbtiType;
+        root.FruitTest.getResultByAnswers = getResultByAnswers;
+      })(typeof window !== 'undefined' ? window : globalThis);
+    </script>
+
+    <!-- 2. React UI 컴포넌트 & PNG 저장 / 공유 기능 -->
+    <script type="text/babel">
+      const { useState, useEffect, useRef, useCallback } = React;
+      const { QUESTIONS, RESULTS, getResultByAnswers } = window.FruitTest;
+
+      const FACE_DEFAULT = `
+        <circle cx="84" cy="108" r="5" fill="#51463F"/>
+        <circle cx="82.5" cy="106.5" r="1.7" fill="#FFFFFF"/>
+        <circle cx="116" cy="108" r="5" fill="#51463F"/>
+        <circle cx="114.5" cy="106.5" r="1.7" fill="#FFFFFF"/>
+        <ellipse cx="74" cy="116" rx="6.5" ry="3.8" fill="#FF9EB5" opacity="0.7"/>
+        <ellipse cx="126" cy="116" rx="6.5" ry="3.8" fill="#FF9EB5" opacity="0.7"/>
+        <path d="M 94 114 Q 100 121 106 114" fill="none" stroke="#51463F" stroke-width="3" stroke-linecap="round"/>
+      `;
+
+      const FACE_HAPPY = `
+        <path d="M 79 109 Q 84 103 89 109" fill="none" stroke="#51463F" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M 111 109 Q 116 103 121 109" fill="none" stroke="#51463F" stroke-width="3.2" stroke-linecap="round"/>
+        <ellipse cx="73" cy="116" rx="7" ry="4" fill="#FF8FA8" opacity="0.75"/>
+        <ellipse cx="127" cy="116" rx="7" ry="4" fill="#FF8FA8" opacity="0.75"/>
+        <path d="M 93 114 Q 100 123 107 114" fill="none" stroke="#51463F" stroke-width="3" stroke-linecap="round"/>
+      `;
+
+      const SPARKLES = `
+        <path d="M 34 52 L 37 44 L 40 52 L 48 55 L 40 58 L 37 66 L 34 58 L 26 55 Z" fill="#FFD166" opacity="0.85"/>
+        <circle cx="164" cy="56" r="4" fill="#FFB7A5" opacity="0.8"/>
+        <circle cx="154" cy="42" r="2.5" fill="#A8D8B9" opacity="0.9"/>
+      `;
+
+      const FRUIT_BODIES = {
+        ISTJ: `
+          <ellipse cx="100" cy="164" rx="44" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 100 58 C 122 48, 152 62, 152 102 C 152 142, 126 160, 108 156 C 103 155, 100 152, 100 152 C 100 152, 97 155, 92 156 C 74 160, 48 142, 48 102 C 48 62, 78 48, 100 58 Z" fill="#FF7B7B" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 65 76 Q 74 66 86 68" fill="none" stroke="#FFC4C4" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 100 58 Q 98 42 106 34" fill="none" stroke="#7A5643" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M 103 44 C 118 32, 134 38, 128 52 C 122 58, 108 54, 103 44 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          ${FACE_DEFAULT}
+        `,
+        ISFJ: `
+          <ellipse cx="100" cy="164" rx="44" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 100 60 C 126 48, 154 68, 150 108 C 147 140, 122 158, 100 158 C 78 158, 53 140, 50 108 C 46 68, 74 48, 100 60 Z" fill="#FFB5BA" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 100 60 Q 94 76 100 88" fill="none" stroke="#E88D96" stroke-width="3" stroke-linecap="round"/>
+          <path d="M 66 78 Q 76 67 88 70" fill="none" stroke="#FFE5E8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 102 57 C 114 40, 132 42, 128 56 C 122 62, 108 60, 102 57 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          ${FACE_HAPPY}
+        `,
+        INFJ: `
+          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <circle cx="140" cy="128" r="24" fill="#8C99DB" stroke="#51463F" stroke-width="3"/>
+          <circle cx="98" cy="108" r="46" fill="#7684CE" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 86 64 L 92 53 L 100 60 L 108 53 L 112 64 Z" fill="#6370B8" stroke="#51463F" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M 68 86 Q 76 75 88 75" fill="none" stroke="#BAC3F2" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 58 64 C 46 52, 54 40, 68 48 C 72 54, 66 64, 58 64 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          ${FACE_DEFAULT}
+        `,
+        INTJ: `
+          <ellipse cx="100" cy="164" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <circle cx="100" cy="106" r="50" fill="#FF8C73" stroke="#51463F" stroke-width="3.5"/>
+          <circle cx="100" cy="106" r="40" fill="#FFD3C7" opacity="0.4"/>
+          <path d="M 100 56 Q 100 42 108 38" fill="none" stroke="#7A5643" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 104 46 C 120 34, 134 42, 126 54 C 118 58, 108 52, 104 46 Z" fill="#88C97E" stroke="#51463F" stroke-width="3"/>
+          <path d="M 68 80 Q 76 69 90 69" fill="none" stroke="#FFC4B5" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="84" cy="108" r="5" fill="#51463F"/>
+          <circle cx="82.5" cy="106.5" r="1.7" fill="#FFFFFF"/>
+          <circle cx="116" cy="108" r="5" fill="#51463F"/>
+          <circle cx="114.5" cy="106.5" r="1.7" fill="#FFFFFF"/>
+          <ellipse cx="74" cy="116" rx="6" ry="3.5" fill="#FF9EB5" opacity="0.65"/>
+          <ellipse cx="126" cy="116" rx="6" ry="3.5" fill="#FF9EB5" opacity="0.65"/>
+          <path d="M 95 115 Q 101 119 107 114" fill="none" stroke="#51463F" stroke-width="3" stroke-linecap="round"/>
+        `,
+        ISTP: `
+          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <ellipse cx="100" cy="106" rx="50" ry="46" fill="#C49A6C" stroke="#51463F" stroke-width="3.5"/>
+          <ellipse cx="100" cy="106" rx="40" ry="36" fill="#A6D672" stroke="#51463F" stroke-width="2.5"/>
+          <ellipse cx="100" cy="106" rx="18" ry="15" fill="#E7F5C8" opacity="0.85"/>
+          <circle cx="75" cy="92" r="2" fill="#51463F"/>
+          <circle cx="125" cy="92" r="2" fill="#51463F"/>
+          <circle cx="72" cy="122" r="2" fill="#51463F"/>
+          <circle cx="128" cy="122" r="2" fill="#51463F"/>
+          <circle cx="100" cy="78" r="2" fill="#51463F"/>
+          <circle cx="100" cy="134" r="2" fill="#51463F"/>
+          ${FACE_DEFAULT}
+        `,
+        ISFP: `
+          <ellipse cx="100" cy="165" rx="40" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 100 58 C 136 58, 150 86, 140 120 C 130 148, 112 160, 100 160 C 88 160, 70 148, 60 120 C 50 86, 64 58, 100 58 Z" fill="#FF7B93" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 72 64 L 84 52 L 100 62 L 116 52 L 128 64 L 114 72 L 100 66 L 86 72 Z" fill="#88D17B" stroke="#51463F" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="72" cy="92" r="2.2" fill="#FFE6A7"/>
+          <circle cx="128" cy="92" r="2.2" fill="#FFE6A7"/>
+          <circle cx="80" cy="134" r="2.2" fill="#FFE6A7"/>
+          <circle cx="120" cy="134" r="2.2" fill="#FFE6A7"/>
+          <circle cx="100" cy="144" r="2.2" fill="#FFE6A7"/>
+          ${FACE_HAPPY}
+        `,
+        INFP: `
+          <ellipse cx="100" cy="165" rx="40" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 100 58 Q 100 42 110 38" fill="none" stroke="#7A5643" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 104 48 C 118 36, 134 42, 126 56 C 118 60, 108 54, 104 48 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          <circle cx="76" cy="84" r="20" fill="#B28CE2" stroke="#51463F" stroke-width="3"/>
+          <circle cx="124" cy="84" r="20" fill="#B28CE2" stroke="#51463F" stroke-width="3"/>
+          <circle cx="100" cy="78" r="22" fill="#C19DF0" stroke="#51463F" stroke-width="3"/>
+          <circle cx="82" cy="112" r="21" fill="#B28CE2" stroke="#51463F" stroke-width="3"/>
+          <circle cx="118" cy="112" r="21" fill="#B28CE2" stroke="#51463F" stroke-width="3"/>
+          <circle cx="100" cy="138" r="20" fill="#A67ED8" stroke="#51463F" stroke-width="3"/>
+          <circle cx="100" cy="106" r="30" fill="#C19DF0"/>
+          ${FACE_DEFAULT}
+        `,
+        INTP: `
+          <ellipse cx="100" cy="160" rx="48" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 42 106 C 42 74, 70 62, 100 62 C 130 62, 158 74, 158 106 C 158 138, 130 150, 100 150 C 70 150, 42 138, 42 106 Z" fill="#FFE66D" stroke="#51463F" stroke-width="3.5"/>
+          <circle cx="42" cy="106" r="7" fill="#FFE66D" stroke="#51463F" stroke-width="3"/>
+          <circle cx="158" cy="106" r="7" fill="#FFE66D" stroke="#51463F" stroke-width="3"/>
+          <path d="M 64 80 Q 78 71 92 71" fill="none" stroke="#FFF7C2" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 102 61 C 114 42, 132 44, 126 58 C 120 64, 108 62, 102 61 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          ${FACE_DEFAULT}
+        `,
+        ESTP: `
+          <ellipse cx="100" cy="166" rx="42" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 100 32 L 112 58 L 132 40 L 122 66 L 100 62 L 78 66 L 68 40 L 88 58 Z" fill="#7BC96F" stroke="#51463F" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="58" y="62" width="84" height="96" rx="40" fill="#FFD15C" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 70 84 L 130 132 M 70 132 L 130 84" stroke="#E8AE38" stroke-width="2.5" opacity="0.45"/>
+          ${FACE_HAPPY}
+        `,
+        ESFP: `
+          <ellipse cx="100" cy="164" rx="48" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 74 96 Q 82 56 106 46 Q 120 64 126 96" fill="none" stroke="#78A860" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 106 46 C 120 34, 138 40, 128 54 C 120 58, 110 52, 106 46 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          <circle cx="72" cy="120" r="32" fill="#FF6B81" stroke="#51463F" stroke-width="3.5"/>
+          <circle cx="128" cy="120" r="32" fill="#FF6B81" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 55 104 Q 62 96 70 98" fill="none" stroke="#FFC2CC" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 111 104 Q 118 96 126 98" fill="none" stroke="#FFC2CC" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="64" cy="120" r="3.8" fill="#51463F"/>
+          <circle cx="80" cy="120" r="3.8" fill="#51463F"/>
+          <path d="M 68 126 Q 72 131 76 126" fill="none" stroke="#51463F" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="120" cy="120" r="3.8" fill="#51463F"/>
+          <circle cx="136" cy="120" r="3.8" fill="#51463F"/>
+          <path d="M 124 126 Q 128 131 132 126" fill="none" stroke="#51463F" stroke-width="2.5" stroke-linecap="round"/>
+        `,
+        ENFP: `
+          <ellipse cx="100" cy="164" rx="44" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 104 56 C 138 56, 152 84, 146 116 C 140 144, 118 160, 94 156 C 68 152, 52 128, 56 96 C 60 66, 80 56, 104 56 Z" fill="#FFC145" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 70 78 Q 82 67 96 67" fill="none" stroke="#FFE9A8" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 104 56 Q 106 42 114 38" fill="none" stroke="#7A5643" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 108 46 C 124 34, 140 42, 132 54 C 124 58, 112 52, 108 46 Z" fill="#9CD48C" stroke="#51463F" stroke-width="3"/>
+          ${FACE_HAPPY}
+        `,
+        ENTP: `
+          <ellipse cx="100" cy="164" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <circle cx="100" cy="106" r="49" fill="#9E4B7A" stroke="#51463F" stroke-width="3.5"/>
+          <circle cx="100" cy="106" r="39" fill="#FBE6A2" stroke="#51463F" stroke-width="2.5"/>
+          <circle cx="75" cy="84" r="3" fill="#51463F"/>
+          <circle cx="125" cy="84" r="3" fill="#51463F"/>
+          <circle cx="78" cy="130" r="3" fill="#51463F"/>
+          <circle cx="122" cy="130" r="3" fill="#51463F"/>
+          <circle cx="100" cy="76" r="2.8" fill="#51463F"/>
+          <path d="M 100 57 Q 102 42 110 38" fill="none" stroke="#7A5643" stroke-width="4" stroke-linecap="round"/>
+          ${FACE_HAPPY}
+        `,
+        ESTJ: `
+          <ellipse cx="100" cy="165" rx="42" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 68 50 C 56 82, 64 134, 118 152 C 138 158, 148 144, 140 130 C 110 116, 102 82, 100 52 C 98 40, 74 38, 68 50 Z" fill="#FFE066" stroke="#51463F" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="78" y="38" width="14" height="10" rx="3" fill="#8D6E63" stroke="#51463F" stroke-width="2.5"/>
+          <circle cx="84" cy="96" r="4.5" fill="#51463F"/>
+          <circle cx="104" cy="102" r="4.5" fill="#51463F"/>
+          <ellipse cx="76" cy="104" rx="5" ry="3" fill="#FF9EB5" opacity="0.7"/>
+          <ellipse cx="110" cy="110" rx="5" ry="3" fill="#FF9EB5" opacity="0.7"/>
+          <path d="M 88 108 Q 93 114 99 109" fill="none" stroke="#51463F" stroke-width="2.8" stroke-linecap="round"/>
+        `,
+        ESFJ: `
+          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <ellipse cx="100" cy="108" rx="52" ry="46" fill="#FFA94D" stroke="#51463F" stroke-width="3.5"/>
+          <path d="M 66 84 Q 76 72 90 73" fill="none" stroke="#FFD8A8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="100" cy="64" r="4" fill="#639A56"/>
+          <path d="M 100 62 C 114 44, 134 46, 128 60 C 122 66, 108 64, 100 62 Z" fill="#88D17B" stroke="#51463F" stroke-width="3"/>
+          ${FACE_HAPPY}
+        `,
+        ENFJ: `
+          <ellipse cx="100" cy="162" rx="50" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <path d="M 46 88 C 46 134, 70 156, 100 156 C 130 156, 154 134, 154 88 Z" fill="#77C66E" stroke="#51463F" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M 54 88 C 54 126, 74 146, 100 146 C 126 146, 146 126, 146 88 Z" fill="#FF7582" stroke="#51463F" stroke-width="2.5"/>
+          <circle cx="72" cy="102" r="2.2" fill="#51463F"/>
+          <circle cx="128" cy="102" r="2.2" fill="#51463F"/>
+          <circle cx="88" cy="134" r="2.2" fill="#51463F"/>
+          <circle cx="112" cy="134" r="2.2" fill="#51463F"/>
+          ${FACE_HAPPY}
+        `,
+        ENTJ: `
+          <ellipse cx="100" cy="162" rx="46" ry="8" fill="#E8D8C8" opacity="0.5"/>
+          <circle cx="100" cy="108" r="48" fill="#9A745D" stroke="#51463F" stroke-width="3.5"/>
+          <ellipse cx="100" cy="74" rx="34" ry="14" fill="#FFFFFF" stroke="#51463F" stroke-width="3"/>
+          <ellipse cx="100" cy="74" rx="24" ry="8" fill="#E8F4F8"/>
+          <path d="M 112 72 L 128 42 L 138 44" fill="none" stroke="#FF8FA3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="84" cy="112" r="4.8" fill="#51463F"/>
+          <circle cx="82.5" cy="110.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="116" cy="112" r="4.8" fill="#51463F"/>
+          <circle cx="114.5" cy="110.5" r="1.6" fill="#FFFFFF"/>
+          <ellipse cx="74" cy="120" rx="6" ry="3.5" fill="#FF9EB5" opacity="0.65"/>
+          <ellipse cx="126" cy="120" rx="6" ry="3.5" fill="#FF9EB5" opacity="0.65"/>
+          <path d="M 94 118 Q 100 124 106 118" fill="none" stroke="#51463F" stroke-width="3" stroke-linecap="round"/>
+        `,
+      };
+
+      function getFruitSvgMarkup(mbti, size = 200) {
+        const body = FRUIT_BODIES[mbti] || FRUIT_BODIES.ENFP;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 185" width="${size}" height="${Math.round((size * 185) / 200)}">${SPARKLES}${body}</svg>`;
+      }
+
+      function FruitIllustration({ mbti, size = 180, className = '' }) {
+        const body = FRUIT_BODIES[mbti] || FRUIT_BODIES.ENFP;
+        return (
+          <svg
+            viewBox="0 0 200 185"
+            width={size}
+            height={Math.round((size * 185) / 200)}
+            className={`fruit-svg ${className}`}
+            role="img"
+            aria-label={`${mbti} 과일 캐릭터 일러스트`}
+            dangerouslySetInnerHTML={{ __html: `${SPARKLES}${body}` }}
+          />
+        );
+      }
+
+      function HeroFruitIllustration() {
+        return (
+          <div className="hero-illustration" aria-hidden="true">
+            <div className="hero-fruit hero-fruit-left">
+              <FruitIllustration mbti="ISFP" size={104} />
+            </div>
+            <div className="hero-fruit hero-fruit-center">
+              <FruitIllustration mbti="ENFP" size={140} />
+            </div>
+            <div className="hero-fruit hero-fruit-right">
+              <FruitIllustration mbti="ISFJ" size={104} />
+            </div>
+          </div>
+        );
+      }
+
+      /* Canvas PNG Export Utility */
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function wrapText(ctx, text, maxWidth) {
+        const lines = [];
+        let currentLine = '';
+        for (let i = 0; i < text.length; i += 1) {
+          const char = text[i];
+          const testLine = currentLine + char;
+          if (ctx.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+            lines.push(currentLine.trim());
+            currentLine = char;
+          } else {
+            currentLine = testLine;
+          }
+        }
+        if (currentLine.trim()) lines.push(currentLine.trim());
+        return lines;
+      }
+
+      function loadSvgAsImage(svgMarkup) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = (err) => reject(err);
+          img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
+        });
+      }
+
+      async function downloadResultCardPng(result) {
+        const width = 900;
+        const height = 1220;
+        const fontStack =
+          '"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+
+        const renderCard = async (useSvgImage) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#FFF9F0';
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.fillStyle = '#FFF0B5';
+          ctx.beginPath();
+          ctx.arc(100, 120, 90, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#F9DCE3';
+          ctx.beginPath();
+          ctx.arc(820, 1080, 110, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#D9EAC5';
+          ctx.beginPath();
+          ctx.arc(800, 150, 65, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.save();
+          ctx.shadowColor = 'rgba(81, 70, 63, 0.1)';
+          ctx.shadowBlur = 30;
+          ctx.shadowOffsetY = 12;
+          ctx.fillStyle = '#FFFFFF';
+          drawRoundedRect(ctx, 52, 52, width - 104, height - 104, 40);
+          ctx.fill();
+          ctx.restore();
+
+          ctx.strokeStyle = '#F2E5D7';
+          ctx.lineWidth = 3;
+          drawRoundedRect(ctx, 52, 52, width - 104, height - 104, 40);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#8B796E';
+          ctx.font = `700 24px ${fontStack}`;
+          ctx.fillText('🍓 나와 닮은 과일은?', width / 2, 122);
+
+          const badgeW = 140;
+          const badgeH = 44;
+          ctx.fillStyle = result.bgColor || '#FFF0B5';
+          drawRoundedRect(ctx, (width - badgeW) / 2, 145, badgeW, badgeH, 22);
+          ctx.fill();
+          ctx.strokeStyle = result.accentColor || '#FFB7A5';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.fillStyle = result.accentColor || '#51463F';
+          ctx.font = `800 24px ${fontStack}`;
+          ctx.fillText(result.mbti, width / 2, 176);
+
+          ctx.fillStyle = result.bgColor || '#FFF9F0';
+          ctx.beginPath();
+          ctx.arc(width / 2, 330, 125, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (useSvgImage) {
+            try {
+              const svgMarkup = getFruitSvgMarkup(result.mbti, 240);
+              const fruitImg = await loadSvgAsImage(svgMarkup);
+              ctx.drawImage(fruitImg, width / 2 - 120, 218, 240, 222);
+            } catch (e) {
+              ctx.font = `120px ${fontStack}`;
+              ctx.fillText(result.emoji, width / 2, 370);
+            }
+          } else {
+            ctx.font = `120px ${fontStack}`;
+            ctx.fillText(result.emoji, width / 2, 370);
+          }
+
+          ctx.fillStyle = '#51463F';
+          ctx.font = `800 54px ${fontStack}`;
+          ctx.fillText(`${result.emoji} ${result.fruit}`, width / 2, 520);
+
+          ctx.fillStyle = result.accentColor || '#E87A64';
+          ctx.font = `700 26px ${fontStack}`;
+          ctx.fillText(`“${result.tagline}”`, width / 2, 568);
+
+          ctx.fillStyle = '#FFF9F0';
+          drawRoundedRect(ctx, 96, 606, width - 192, 196, 24);
+          ctx.fill();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#51463F';
+          ctx.font = `500 22px ${fontStack}`;
+          const descLines = wrapText(ctx, result.description, width - 252);
+          descLines.slice(0, 4).forEach((line, idx) => {
+            ctx.fillText(line, 126, 654 + idx * 36);
+          });
+
+          ctx.fillStyle = '#F2F9EA';
+          drawRoundedRect(ctx, 96, 824, width - 192, 194, 24);
+          ctx.fill();
+
+          ctx.fillStyle = '#51463F';
+          ctx.font = `800 22px ${fontStack}`;
+          ctx.fillText('✨ 나의 장점 3가지', 126, 868);
+
+          ctx.font = `500 20px ${fontStack}`;
+          result.strengths.forEach((s, idx) => {
+            const shortText = s.length > 34 ? `${s.slice(0, 33)}…` : s;
+            ctx.fillText(`• ${shortText}`, 126, 910 + idx * 34);
+          });
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#8B796E';
+          ctx.font = `700 21px ${fontStack}`;
+          ctx.fillText(result.hashtags.join('  '), width / 2, 1072);
+
+          ctx.fillStyle = '#B5A59B';
+          ctx.font = `600 18px ${fontStack}`;
+          ctx.fillText('FRUIT PERSONALITY TEST · 나와 닮은 과일은?', width / 2, 1132);
+
+          return canvas.toDataURL('image/png');
+        };
+
+        let dataUrl;
+        try {
+          dataUrl = await renderCard(true);
+        } catch (err) {
+          dataUrl = await renderCard(false);
+        }
+
+        const link = document.createElement('a');
+        link.download = `fruit-test-${result.mbti}-${result.fruit}.png`;
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      /* Share Utility */
+      function buildShareUrl(mbti) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set('type', mbti);
+          return url.toString();
+        } catch (e) {
+          return window.location.href;
+        }
+      }
+
+      async function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {
+            // Fallback below
+          }
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      async function shareResult(result) {
+        const shareUrl = buildShareUrl(result.mbti);
+        const shareText = `나의 과일 성향은 ${result.emoji} ${result.fruit} (${result.mbti})! "${result.tagline}"\n나와 닮은 과일은 무엇일까요?`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: `나와 닮은 과일은? - ${result.fruit} (${result.mbti})`,
+              text: shareText,
+              url: shareUrl,
+            });
+            return { method: 'web-share', status: 'shared' };
+          } catch (err) {
+            if (err && err.name === 'AbortError') {
+              return { method: 'web-share', status: 'cancelled' };
+            }
+          }
+        }
+
+        const copied = await copyToClipboard(shareUrl);
+        return {
+          method: 'clipboard',
+          status: copied ? 'copied' : 'failed',
+          url: shareUrl,
+        };
+      }
+
+      /* Components */
+      function Toast({ message, visible }) {
+        if (!visible || !message) return null;
+        return (
+          <div className="toast" role="status" aria-live="polite">
+            <span>{message}</span>
+          </div>
+        );
+      }
+
+      function StartScreen({ onStart, hasSavedResult, onViewSavedResult }) {
+        return (
+          <section className="card start-card fade-in">
+            <div className="badge-pill">🍓 FRUIT PERSONALITY TEST</div>
+
+            <p className="main-copy">10개의 질문으로 알아보는 나의 과일 성향!</p>
+            <h1 className="title-main">나와 닮은 과일은?</h1>
+            <p className="sub-copy">내 성격을 쏙 빼닮은 과일은 무엇일까?</p>
+
+            <HeroFruitIllustration />
+
+            <p className="description-text">
+              나의 일상 속 선택으로 알아보는
+              <br />
+              나만의 과일 성격 테스트!
+            </p>
+
+            <div className="meta-chips">
+              <span className="meta-chip">📝 총 10문항</span>
+              <span className="meta-chip">⏱️ 약 2분 소요</span>
+              <span className="meta-chip">🍑 16가지 과일 유형</span>
+            </div>
+
+            <div className="start-actions">
+              <button type="button" className="btn btn-primary btn-lg" onClick={onStart}>
+                🍊 테스트 시작하기
+              </button>
+
+              {hasSavedResult && (
+                <button type="button" className="btn btn-ghost" onClick={onViewSavedResult}>
+                  👀 내 이전 결과 다시 보기
+                </button>
+              )}
+            </div>
+          </section>
+        );
+      }
+
+      function QuestionScreen({
+        question,
+        currentIndex,
+        totalCount,
+        selectedOptionIndex,
+        onSelectOption,
+        onPrev,
+        onNext,
+        onRestart,
+      }) {
+        const progressPercent = Math.round(((currentIndex + 1) / totalCount) * 100);
+        const questionNumber = String(currentIndex + 1).padStart(2, '0');
+        const totalNumber = String(totalCount).padStart(2, '0');
+        const hasAnswer = typeof selectedOptionIndex === 'number';
+        const isLast = currentIndex === totalCount - 1;
+
+        return (
+          <section className="card question-card fade-in" key={question.id}>
+            <div className="question-header">
+              <div className="progress-top">
+                <span className="progress-label">
+                  QUESTION {questionNumber} / {totalNumber}
+                </span>
+                <span className="progress-percent">{progressPercent}%</span>
+              </div>
+              <div
+                className="progress-track"
+                role="progressbar"
+                aria-valuenow={currentIndex + 1}
+                aria-valuemin={1}
+                aria-valuemax={totalCount}
+              >
+                <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+              </div>
+            </div>
+
+            <div className="question-body">
+              <span className="question-badge">Q{currentIndex + 1}</span>
+              <h2 className="question-title">{question.question}</h2>
+            </div>
+
+            <div className="options-list" role="radiogroup" aria-label={question.question}>
+              {question.options.map((opt, idx) => {
+                const isSelected = selectedOptionIndex === idx;
+                return (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    className={`option-btn ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => onSelectOption(question.id, idx)}
+                  >
+                    <span className="option-label">{opt.label}</span>
+                    <span className="option-text">{opt.text}</span>
+                    {isSelected && <span className="option-check" aria-hidden="true">✓</span>}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="question-nav">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={currentIndex === 0 ? onRestart : onPrev}
+              >
+                {currentIndex === 0 ? '🏠 처음으로' : '← 이전 질문'}
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={!hasAnswer}
+                onClick={onNext}
+                title={!hasAnswer ? '답변을 선택해 주세요' : ''}
+              >
+                {isLast ? '✨ 결과 보기' : '다음 질문 →'}
+              </button>
+            </div>
+          </section>
+        );
+      }
+
+      function ResultScreen({
+        result,
+        resultsMap,
+        isPreview,
+        onSelectOtherType,
+        onBackToMyResult,
+        onSaveImage,
+        onShare,
+        onRestart,
+        isSavingImage,
+      }) {
+        return (
+          <section className="card result-card fade-in" key={result.mbti}>
+            {isPreview && (
+              <div className="preview-banner">
+                <span>다른 과일 유형을 미리 보는 중이에요</span>
+                <button type="button" className="preview-back-btn" onClick={onBackToMyResult}>
+                  내 결과로 돌아가기
+                </button>
+              </div>
+            )}
+
+            <p className="result-subtitle">당신과 닮은 과일은?</p>
+
+            <div
+              className="mbti-badge"
+              style={{
+                backgroundColor: result.bgColor,
+                color: result.accentColor,
+                borderColor: result.accentColor,
+              }}
+            >
+              {result.mbti}
+            </div>
+
+            <div className="result-illustration-wrap" style={{ backgroundColor: result.bgColor }}>
+              <FruitIllustration mbti={result.mbti} size={210} />
+            </div>
+
+            <h1 className="result-fruit-name">
+              <span className="result-emoji" aria-hidden="true">{result.emoji}</span>{' '}
+              {result.fruit}
+            </h1>
+
+            <p className="result-tagline" style={{ color: result.accentColor }}>
+              “{result.tagline}”
+            </p>
+
+            <div className="result-section result-description-box">
+              <p className="result-description">{result.description}</p>
+            </div>
+
+            <div className="result-section result-traits-box strengths-box">
+              <h3 className="section-heading">✨ 나의 장점 3가지</h3>
+              <ul className="trait-list">
+                {result.strengths.map((item, idx) => (
+                  <li key={idx}>
+                    <span className="trait-bullet">💚</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="result-section result-traits-box cautions-box">
+              <h3 className="section-heading">💡 주의할 점 3가지</h3>
+              <ul className="trait-list">
+                {result.cautions.map((item, idx) => (
+                  <li key={idx}>
+                    <span className="trait-bullet">💛</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="matches-grid">
+              <div className="result-section match-box best-match-box">
+                <h3 className="section-heading">💞 나와 잘 맞는 과일 유형</h3>
+                <div className="match-cards">
+                  {result.bestMatches.map((mbtiKey) => {
+                    const match = resultsMap[mbtiKey];
+                    if (!match) return null;
+                    return (
+                      <button
+                        key={mbtiKey}
+                        type="button"
+                        className="match-mini-card"
+                        onClick={() => onSelectOtherType(mbtiKey)}
+                      >
+                        <span className="match-mini-emoji">{match.emoji}</span>
+                        <div className="match-mini-info">
+                          <strong>{match.fruit}</strong>
+                          <span>{match.mbti}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="result-section match-box contrast-match-box">
+                <h3 className="section-heading">🌈 다른 매력을 가진 과일</h3>
+                {(() => {
+                  const contrast = resultsMap[result.contrastMatch];
+                  if (!contrast) return null;
+                  return (
+                    <button
+                      type="button"
+                      className="match-mini-card match-mini-single"
+                      onClick={() => onSelectOtherType(contrast.mbti)}
+                    >
+                      <span className="match-mini-emoji">{contrast.emoji}</span>
+                      <div className="match-mini-info">
+                        <strong>{contrast.fruit}</strong>
+                        <span>{contrast.mbti}</span>
+                      </div>
+                    </button>
+                  );
+                })()}
+              </div>
+            </div>
+
+            <div className="hashtags-wrap" aria-label="나를 표현하는 해시태그">
+              {result.hashtags.map((tag) => (
+                <span key={tag} className="hashtag-pill">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="result-actions">
+              <button
+                type="button"
+                className="btn btn-primary btn-lg"
+                onClick={onSaveImage}
+                disabled={isSavingImage}
+              >
+                {isSavingImage ? '🎨 이미지 만드는 중...' : '📸 결과 이미지 저장하기'}
+              </button>
+
+              <div className="result-actions-row">
+                <button type="button" className="btn btn-accent" onClick={onShare}>
+                  🔗 결과 공유하기
+                </button>
+                <button type="button" className="btn btn-secondary" onClick={onRestart}>
+                  🔄 다시 테스트하기
+                </button>
+              </div>
+            </div>
+          </section>
+        );
+      }
+
+      const STORAGE_KEY = 'fruit_personality_last_mbti';
+
+      function App() {
+        const [screen, setScreen] = useState('start');
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [answers, setAnswers] = useState({});
+        const [myMbti, setMyMbti] = useState(null);
+        const [previewMbti, setPreviewMbti] = useState(null);
+        const [savedMbti, setSavedMbti] = useState(() => {
+          try {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored && RESULTS[stored] ? stored : null;
+          } catch (e) {
+            return null;
+          }
+        });
+        const [isSavingImage, setIsSavingImage] = useState(false);
+        const [toast, setToast] = useState({ visible: false, message: '' });
+
+        const autoAdvanceTimerRef = useRef(null);
+        const toastTimerRef = useRef(null);
+
+        const showToast = useCallback((message) => {
+          if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+          setToast({ visible: true, message });
+          toastTimerRef.current = setTimeout(() => {
+            setToast({ visible: false, message: '' });
+          }, 2600);
+        }, []);
+
+        useEffect(() => {
+          try {
+            const params = new URLSearchParams(window.location.search);
+            const typeParam = (params.get('type') || '').toUpperCase();
+            if (typeParam && RESULTS[typeParam]) {
+              setMyMbti(typeParam);
+              setPreviewMbti(null);
+              setScreen('result');
+            }
+          } catch (e) {
+            // Ignore URL parsing issues
+          }
+        }, []);
+
+        useEffect(() => {
+          return () => {
+            if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+            if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+          };
+        }, []);
+
+        const clearUrlQuery = () => {
+          try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('type')) {
+              url.searchParams.delete('type');
+              window.history.replaceState({}, '', url.toString());
+            }
+          } catch (e) {
+            // Ignore on file:// origins
+          }
+        };
+
+        const handleStart = () => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          clearUrlQuery();
+          setAnswers({});
+          setCurrentIndex(0);
+          setPreviewMbti(null);
+          setScreen('question');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const finishTest = useCallback((finalAnswers) => {
+          const { mbti } = getResultByAnswers(QUESTIONS, finalAnswers, RESULTS);
+          setMyMbti(mbti);
+          setPreviewMbti(null);
+          setSavedMbti(mbti);
+          try {
+            localStorage.setItem(STORAGE_KEY, mbti);
+          } catch (e) {
+            // Ignore storage errors
+          }
+          setScreen('result');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, []);
+
+        const handleSelectOption = (questionId, optionIdx) => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+
+          const nextAnswers = { ...answers, [questionId]: optionIdx };
+          setAnswers(nextAnswers);
+
+          autoAdvanceTimerRef.current = setTimeout(() => {
+            if (currentIndex < QUESTIONS.length - 1) {
+              setCurrentIndex((prev) => prev + 1);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+              finishTest(nextAnswers);
+            }
+          }, 240);
+        };
+
+        const handlePrev = () => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          if (currentIndex > 0) {
+            setCurrentIndex((prev) => prev - 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        };
+
+        const handleNext = () => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          const currentQuestion = QUESTIONS[currentIndex];
+          if (typeof answers[currentQuestion.id] !== 'number') return;
+
+          if (currentIndex < QUESTIONS.length - 1) {
+            setCurrentIndex((prev) => prev + 1);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            finishTest(answers);
+          }
+        };
+
+        const handleRestart = () => {
+          if (autoAdvanceTimerRef.current) clearTimeout(autoAdvanceTimerRef.current);
+          clearUrlQuery();
+          setAnswers({});
+          setCurrentIndex(0);
+          setPreviewMbti(null);
+          setScreen('start');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const handleViewSavedResult = () => {
+          if (!savedMbti || !RESULTS[savedMbti]) return;
+          setMyMbti(savedMbti);
+          setPreviewMbti(null);
+          setScreen('result');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        const activeMbti = previewMbti || myMbti || 'ENFP';
+        const activeResult = RESULTS[activeMbti] || RESULTS.ENFP;
+
+        const handleSaveImage = async () => {
+          if (isSavingImage) return;
+          setIsSavingImage(true);
+          try {
+            await downloadResultCardPng(activeResult);
+            showToast('📸 결과 이미지가 저장되었어요!');
+          } catch (err) {
+            showToast('이미지 저장 중 문제가 발생했어요. 다시 시도해 주세요.');
+          } finally {
+            setIsSavingImage(false);
+          }
+        };
+
+        const handleShare = async () => {
+          const outcome = await shareResult(activeResult);
+          if (outcome.status === 'shared') {
+            showToast('💌 결과를 공유했어요!');
+          } else if (outcome.status === 'copied') {
+            showToast('🔗 결과 링크가 복사되었어요!');
+          } else if (outcome.status === 'failed') {
+            showToast('링크 복사에 실패했어요. 주소창의 URL을 복사해 주세요.');
+          }
+        };
+
+        return (
+          <div className="app-shell">
+            <div className="bg-deco bg-deco-1" aria-hidden="true" />
+            <div className="bg-deco bg-deco-2" aria-hidden="true" />
+            <div className="bg-deco bg-deco-3" aria-hidden="true" />
+
+            <main className="main-container">
+              {screen === 'start' && (
+                <StartScreen
+                  onStart={handleStart}
+                  hasSavedResult={Boolean(savedMbti)}
+                  onViewSavedResult={handleViewSavedResult}
+                />
+              )}
+
+              {screen === 'question' && (
+                <QuestionScreen
+                  question={QUESTIONS[currentIndex]}
+                  currentIndex={currentIndex}
+                  totalCount={QUESTIONS.length}
+                  selectedOptionIndex={answers[QUESTIONS[currentIndex].id]}
+                  onSelectOption={handleSelectOption}
+                  onPrev={handlePrev}
+                  onNext={handleNext}
+                  onRestart={handleRestart}
+                />
+              )}
+
+              {screen === 'result' && (
+                <ResultScreen
+                  result={activeResult}
+                  resultsMap={RESULTS}
+                  isPreview={Boolean(previewMbti && previewMbti !== myMbti)}
+                  onSelectOtherType={(mbtiKey) => {
+                    setPreviewMbti(mbtiKey);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onBackToMyResult={() => {
+                    setPreviewMbti(null);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onSaveImage={handleSaveImage}
+                  onShare={handleShare}
+                  onRestart={handleRestart}
+                  isSavingImage={isSavingImage}
+                />
+              )}
+            </main>
+
+            <Toast message={toast.message} visible={toast.visible} />
+          </div>
+        );
+      }
+
+      const rootEl = document.getElementById('root');
+      if (rootEl) {
+        ReactDOM.createRoot(rootEl).render(<App />);
+      }
+    </script>
+  </body>
+</html>
